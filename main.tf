@@ -6,5 +6,14 @@ resource "azurerm_app_service_public_certificate" "app_service_public_certificat
   certificate_location = each.value.certificate_location
   certificate_name     = each.value.certificate_name
   resource_group_name  = each.value.resource_group_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
