@@ -72,7 +72,7 @@ EOT
         contains(["CurrentUserMy", "LocalMachineMy", "Unknown"], v.certificate_location)
       )
     ])
-    error_message = "must be one of: CurrentUserMy, LocalMachineMy, Unknown"
+    error_message = "must be one of: \"CurrentUserMy\", \"LocalMachineMy\", \"Unknown\""
   }
   validation {
     condition = alltrue([
